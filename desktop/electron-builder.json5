@@ -1,0 +1,37 @@
+{
+  appId: "ai.linguabridge.desktop",
+  productName: "LinguaBridge AI",
+  directories: {
+    output: "release",
+  },
+  files: [
+    "dist/**/*",
+    "../frontend/dist/**/*",
+    "package.json",
+  ],
+  extraResources: [
+    {
+      from: "../backend",
+      to: "backend",
+      filter: ["app/**/*", "requirements.txt", "alembic/**/*", "alembic.ini"],
+    },
+    {
+      from: "../audio-engine",
+      to: "audio-engine",
+      filter: ["linguabridge_audio/**/*", "pyproject.toml"],
+    },
+  ],
+  win: {
+    target: [
+      { target: "nsis", arch: ["x64"] },
+      { target: "portable", arch: ["x64"] },
+    ],
+    artifactName: "${productName}-${version}-${arch}.${ext}",
+  },
+  nsis: {
+    oneClick: false,
+    allowToChangeInstallationDirectory: true,
+    createDesktopShortcut: true,
+    createStartMenuShortcut: true,
+  },
+}

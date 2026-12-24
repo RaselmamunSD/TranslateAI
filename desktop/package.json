@@ -1,0 +1,19 @@
+{
+  "name": "linguabridge-desktop",
+  "version": "0.1.0",
+  "description": "Electron desktop shell for LinguaBridge AI with system tray, global shortcuts, and Python sidecar lifecycle.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --config electron-builder.json5",
+    "dist:portable": "npm run build && electron-builder --win portable --config electron-builder.json5",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3"
+  }
+}

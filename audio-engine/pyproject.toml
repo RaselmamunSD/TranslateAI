@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linguabridge-audio"
+version = "0.1.0"
+description = "Cross-platform low-latency audio capture, WASAPI loopback, virtual mic routing, and DSP engine for LinguaBridge AI."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+windows = [
+    "PyAudioWPatch>=0.2.12.6",
+    "sounddevice>=0.4.7",
+]
+sounddevice = [
+    "sounddevice>=0.4.7",
+]
+webrtc = [
+    "webrtcvad-wheels>=2.0.14",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["linguabridge_audio*"]
