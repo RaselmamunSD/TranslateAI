@@ -6,12 +6,13 @@ import contextlib
 import json
 from datetime import UTC, datetime
 
+from sqlalchemy import delete, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.exceptions import NotFoundError
 from app.models import MeetingSession, TranscriptEntry, UsageRecord
 from app.schemas import MeetingDetailOut, MeetingSessionOut
 from app.services.transcripts.service import entry_to_out
-from sqlalchemy import delete, or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 def meeting_to_out(meeting: MeetingSession) -> MeetingSessionOut:

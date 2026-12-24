@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from app.schemas import AudioDevicesResponse, AudioTestRequest, AudioTestResponse
 from fastapi import APIRouter, Request
+
+from app.schemas import AudioDevicesResponse, AudioTestRequest, AudioTestResponse
 
 router = APIRouter(prefix="/api/v1/audio", tags=["Audio Devices"])
 

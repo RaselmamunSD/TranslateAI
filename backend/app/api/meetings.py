@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from fastapi import APIRouter, Depends, Query, Request, Response
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.exceptions import ConsentRequiredError, NotFoundError
 from app.database.session import get_db
 from app.models import MeetingSession
@@ -15,8 +18,6 @@ from app.schemas import (
 )
 from app.services.meetings.session_manager import meeting_to_out
 from app.services.transcripts.exporter import export_meeting
-from fastapi import APIRouter, Depends, Query, Request, Response
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/meetings", tags=["Meetings"])
 

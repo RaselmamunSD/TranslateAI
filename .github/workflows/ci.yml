@@ -23,9 +23,9 @@ jobs:
           pip install -r requirements.txt
           pip install pip-audit
       - name: Lint (Ruff)
-        run: ruff check app tests ../audio-engine/linguabridge_audio
+        run: ruff check --config pyproject.toml app tests ../audio-engine/linguabridge_audio
       - name: Format check (Black)
-        run: black --check app tests ../audio-engine/linguabridge_audio
+        run: black --config pyproject.toml --check app tests ../audio-engine/linguabridge_audio
       - name: Type check (Mypy)
         run: mypy app
       - name: Tests (Pytest)

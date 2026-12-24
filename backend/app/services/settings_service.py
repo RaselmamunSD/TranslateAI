@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.config import Settings
 from app.core.security import SecretVault, mask_api_key
 from app.models import AppSettings, ConsentAuditLog
 from app.schemas import AppSettingsOut, AppSettingsUpdate
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class SettingsService:

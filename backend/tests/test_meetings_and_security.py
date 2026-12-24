@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import pytest
+from httpx import AsyncClient
+
 from app.core.security import SecretVault, mask_api_key
 from app.services.error_recovery import BackoffPolicy
-from httpx import AsyncClient
 
 
 def test_api_key_masking_and_vault() -> None:

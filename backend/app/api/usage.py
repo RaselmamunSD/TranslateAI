@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from app.database.session import get_db
-from app.models import MeetingSession, UsageRecord
-from app.schemas import UsageSummaryOut
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database.session import get_db
+from app.models import MeetingSession, UsageRecord
+from app.schemas import UsageSummaryOut
 
 router = APIRouter(prefix="/api/v1/usage", tags=["Usage"])
 

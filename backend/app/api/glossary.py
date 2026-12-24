@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from fastapi import APIRouter, Depends
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.exceptions import LinguaBridgeError, NotFoundError
 from app.database.session import get_db
 from app.models import GlossaryTerm
 from app.schemas import GlossaryTermCreate, GlossaryTermOut, GlossaryTermUpdate, StatusMessage
-from fastapi import APIRouter, Depends
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/glossary", tags=["Glossary"])
 

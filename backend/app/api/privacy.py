@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from app.database.session import get_db
-from app.models import ConsentAuditLog, MeetingSession, TranscriptEntry, UsageRecord
-from app.schemas import ConsentLogRequest, StatusMessage
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database.session import get_db
+from app.models import ConsentAuditLog, MeetingSession, TranscriptEntry, UsageRecord
+from app.schemas import ConsentLogRequest, StatusMessage
 
 router = APIRouter(prefix="/api/v1/privacy", tags=["Privacy & Security"])
 

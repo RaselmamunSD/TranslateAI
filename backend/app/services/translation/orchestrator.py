@@ -19,6 +19,9 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Literal
 
+from linguabridge_audio import AudioConfig, AudioLevel, FeedbackLoopGuard
+from sqlalchemy import select
+
 from app.core.config import Settings
 from app.core.exceptions import ConsentRequiredError
 from app.core.logging import get_logger
@@ -34,8 +37,6 @@ from app.services.meetings.session_manager import MeetingSessionService
 from app.services.settings_service import SettingsService
 from app.services.transcripts.service import TranscriptService
 from app.services.translation.guardrails import analyze_translation_safety
-from linguabridge_audio import AudioConfig, AudioLevel, FeedbackLoopGuard
-from sqlalchemy import select
 
 logger = get_logger("linguabridge.orchestrator")
 

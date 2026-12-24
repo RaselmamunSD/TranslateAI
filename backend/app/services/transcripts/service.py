@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 
+from sqlalchemy import delete, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.exceptions import NotFoundError
 from app.models import MeetingSession, TranscriptEntry
 from app.schemas import TranscriptEntryOut
-from sqlalchemy import delete, or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 def entry_to_out(entry: TranscriptEntry) -> TranscriptEntryOut:

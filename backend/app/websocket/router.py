@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from app.core.logging import get_logger
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+
+from app.core.logging import get_logger
 
 logger = get_logger("linguabridge.ws.router")
 router = APIRouter()

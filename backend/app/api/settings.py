@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from app.database.session import get_db
-from app.schemas import AppSettingsOut, AppSettingsUpdate, GeminiKeyUpdateRequest
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database.session import get_db
+from app.schemas import AppSettingsOut, AppSettingsUpdate, GeminiKeyUpdateRequest
 
 router = APIRouter(prefix="/api/v1/settings", tags=["Settings"])
 

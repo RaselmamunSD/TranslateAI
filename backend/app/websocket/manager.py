@@ -5,8 +5,9 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
-from app.core.logging import get_logger
 from fastapi import WebSocket
+
+from app.core.logging import get_logger
 
 logger = get_logger("linguabridge.ws")
 

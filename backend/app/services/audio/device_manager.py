@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from app.core.config import Settings
 from linguabridge_audio import (
     AudioBackend,
     DeviceInfo,
@@ -12,6 +11,8 @@ from linguabridge_audio import (
     play_test_tone,
     sample_device_level,
 )
+
+from app.core.config import Settings
 
 
 class AudioDeviceManager:

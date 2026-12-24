@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from fastapi import APIRouter, Depends, Request
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.database.session import get_db
 from app.models import GlossaryTerm
 from app.schemas import (
@@ -12,9 +16,6 @@ from app.schemas import (
 )
 from app.services.gemini.voices import SUPPORTED_GEMINI_VOICES
 from app.services.translation.guardrails import analyze_translation_safety
-from fastapi import APIRouter, Depends, Request
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/gemini", tags=["Gemini AI"])
 

@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from fastapi import APIRouter, Depends, Query, Request
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.database.session import get_db
 from app.schemas import TranscriptCorrectionRequest, TranscriptEntryOut
 from app.services.transcripts.service import entry_to_out
-from fastapi import APIRouter, Depends, Query, Request
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/transcripts", tags=["Transcripts"])
 
