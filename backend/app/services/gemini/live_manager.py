@@ -221,9 +221,9 @@ class _SingleLiveStream:
                         with contextlib.suppress(asyncio.CancelledError):
                             await task
                     for task in done:
-                        exc = task.exception()
-                        if exc and not isinstance(exc, asyncio.CancelledError):
-                            raise exc
+                        task_exc = task.exception()
+                        if task_exc and not isinstance(task_exc, asyncio.CancelledError):
+                            raise task_exc
                 self._session = None
                 if not self._stop_event.is_set():
                     self.reconnect_count += 1

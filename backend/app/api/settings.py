@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -15,7 +17,7 @@ router = APIRouter(prefix="/api/v1/settings", tags=["Settings"])
 async def get_settings_api(request: Request, db: AsyncSession = Depends(get_db)) -> AppSettingsOut:
     svc = request.app.state.settings_service
     row = await svc.get_or_create(db)
-    return svc.to_schema(row)
+    return cast(AppSettingsOut, svc.to_schema(row))
 
 
 @router.patch("", response_model=AppSettingsOut)
@@ -25,7 +27,7 @@ async def update_settings_api(
     db: AsyncSession = Depends(get_db),
 ) -> AppSettingsOut:
     svc = request.app.state.settings_service
-    out = await svc.update(db, payload)
+    out = cast(AppSettingsOut, await svc.update(db, payload))
     # Apply live audio gain/speed changes immediately if meeting is running
     orch = request.app.state.orchestrator
     if payload.input_gain is not None:
@@ -45,9 +47,15 @@ async def save_gemini_key(
     request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> AppSettingsOut:
-    return await request.app.state.settings_service.set_gemini_api_key(db, payload.api_key)
+    return cast(
+        AppSettingsOut,
+        await request.app.state.settings_service.set_gemini_api_key(db, payload.api_key),
+    )
 
 
 @router.delete("/gemini-key", response_model=AppSettingsOut)
 async def clear_gemini_key(request: Request, db: AsyncSession = Depends(get_db)) -> AppSettingsOut:
-    return await request.app.state.settings_service.clear_gemini_api_key(db)
+    return cast(
+        AppSettingsOut,
+        await request.app.state.settings_service.clear_gemini_api_key(db),
+    )

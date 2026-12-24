@@ -14,7 +14,7 @@ from __future__ import annotations
 import asyncio
 import time
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable, Coroutine
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Literal
@@ -40,7 +40,7 @@ from app.services.translation.guardrails import analyze_translation_safety
 
 logger = get_logger("linguabridge.orchestrator")
 
-EventBroadcaster = Callable[[dict[str, Any]], Awaitable[None]]
+EventBroadcaster = Callable[[dict[str, Any]], Coroutine[Any, Any, None]]
 
 
 @dataclass
@@ -415,9 +415,9 @@ class TranslationOrchestrator:
         now = time.monotonic()
         if self._event_loop and (now - self.runtime.last_level_emit) >= 0.08:
             self.runtime.last_level_emit = now
-            self._event_loop.call_soon_threadsafe(
-                asyncio.create_task,
+            asyncio.run_coroutine_threadsafe(
                 self.broadcast({"type": "audio_level", "data": level.to_dict()}),
+                self._event_loop,
             )
 
     async def _on_gemini_audio(

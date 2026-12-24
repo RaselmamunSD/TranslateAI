@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -24,38 +26,44 @@ router = APIRouter(prefix="/api/v1/meetings", tags=["Meetings"])
 
 @router.get("/state", response_model=LiveSessionStateOut)
 async def get_live_state(request: Request) -> LiveSessionStateOut:
-    return request.app.state.orchestrator.get_state()
+    return cast(LiveSessionStateOut, request.app.state.orchestrator.get_state())
 
 
 @router.post("/start", response_model=LiveSessionStateOut)
 async def start_meeting(payload: MeetingStartRequest, request: Request) -> LiveSessionStateOut:
-    return await request.app.state.orchestrator.start_meeting(payload)
+    return cast(
+        LiveSessionStateOut,
+        await request.app.state.orchestrator.start_meeting(payload),
+    )
 
 
 @router.post("/stop", response_model=LiveSessionStateOut)
 async def stop_meeting(request: Request) -> LiveSessionStateOut:
-    return await request.app.state.orchestrator.stop_meeting()
+    return cast(LiveSessionStateOut, await request.app.state.orchestrator.stop_meeting())
 
 
 @router.post("/pause", response_model=LiveSessionStateOut)
 async def pause_meeting(request: Request) -> LiveSessionStateOut:
-    return await request.app.state.orchestrator.pause()
+    return cast(LiveSessionStateOut, await request.app.state.orchestrator.pause())
 
 
 @router.post("/resume", response_model=LiveSessionStateOut)
 async def resume_meeting(request: Request) -> LiveSessionStateOut:
-    return await request.app.state.orchestrator.resume()
+    return cast(LiveSessionStateOut, await request.app.state.orchestrator.resume())
 
 
 @router.patch("/controls", response_model=LiveSessionStateOut)
 async def update_controls(payload: MeetingControlRequest, request: Request) -> LiveSessionStateOut:
-    return await request.app.state.orchestrator.update_controls(
-        mode=payload.mode.value if payload.mode else None,
-        tone=payload.tone.value if payload.tone else None,
-        mute_outgoing_tts=payload.mute_outgoing_tts,
-        mute_incoming_tts=payload.mute_incoming_tts,
-        push_to_talk_active=payload.push_to_talk_active,
-        auto_delivery_enabled=payload.auto_delivery_enabled,
+    return cast(
+        LiveSessionStateOut,
+        await request.app.state.orchestrator.update_controls(
+            mode=payload.mode.value if payload.mode else None,
+            tone=payload.tone.value if payload.tone else None,
+            mute_outgoing_tts=payload.mute_outgoing_tts,
+            mute_incoming_tts=payload.mute_incoming_tts,
+            push_to_talk_active=payload.push_to_talk_active,
+            auto_delivery_enabled=payload.auto_delivery_enabled,
+        ),
     )
 
 
@@ -79,7 +87,10 @@ async def get_meeting_detail(
     request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> MeetingDetailOut:
-    return await request.app.state.orchestrator.meeting_service.get_detail(db, meeting_id)
+    return cast(
+        MeetingDetailOut,
+        await request.app.state.orchestrator.meeting_service.get_detail(db, meeting_id),
+    )
 
 
 @router.delete("/{meeting_id}", response_model=StatusMessage)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from linguabridge_audio import (
     AudioBackend,
     DeviceInfo,
@@ -25,7 +27,7 @@ class AudioDeviceManager:
         )
 
     def refresh_devices(self) -> list[DeviceInfo]:
-        return self.backend.list_devices()
+        return cast(list[DeviceInfo], self.backend.list_devices())
 
     def get_devices_and_recommendation(self) -> tuple[list[DeviceInfo], RoutingRecommendation]:
         devices = self.refresh_devices()
@@ -54,7 +56,10 @@ class AudioDeviceManager:
     def test_playback(
         self, device_id: str | None, *, frequency_hz: float = 523.25
     ) -> dict[str, object]:
-        return play_test_tone(self.backend, device_id, frequency_hz=frequency_hz)
+        return cast(
+            dict[str, object],
+            play_test_tone(self.backend, device_id, frequency_hz=frequency_hz),
+        )
 
     def close(self) -> None:
         self.backend.close()

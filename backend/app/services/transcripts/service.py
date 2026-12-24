@@ -112,4 +112,4 @@ class TranscriptService:
         res = await db.execute(delete(TranscriptEntry))
         await db.execute(delete(MeetingSession))
         await db.commit()
-        return int(res.rowcount or 0)
+        return int(getattr(res, "rowcount", 0) or 0)
