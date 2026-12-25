@@ -5,6 +5,7 @@ websockets>=13.0
 pydantic>=2.9.0
 pydantic-settings>=2.6.0
 python-dotenv>=1.0.1
+python-multipart>=0.0.12
 
 # Google Gemini SDK (official)
 google-genai>=1.10.0
@@ -22,9 +23,10 @@ cryptography>=43.0.0
 # Audio Processing
 numpy>=1.26.0
 
-# Document Export
+# Document Export & Resume Parsing
 reportlab>=4.2.5
 python-docx>=1.1.2
+pypdf>=5.0.0
 
 # Structured Logging
 structlog>=24.4.0

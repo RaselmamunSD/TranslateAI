@@ -11,8 +11,11 @@ import { DashboardPage } from "@/pages/DashboardPage";
 import { GeneralSettingsPage } from "@/pages/GeneralSettingsPage";
 import { GlossaryPage } from "@/pages/GlossaryPage";
 import { HelpTroubleshootingPage } from "@/pages/HelpTroubleshootingPage";
+import { InterviewAssistantPage } from "@/pages/InterviewAssistantPage";
+import { InterviewProfilePage } from "@/pages/InterviewProfilePage";
 import { LiveTranslationPage } from "@/pages/LiveTranslationPage";
 import { MeetingHistoryPage } from "@/pages/MeetingHistoryPage";
+import { MockInterviewPage } from "@/pages/MockInterviewPage";
 import { PlatformGuidesPage } from "@/pages/PlatformGuidesPage";
 import { PrivacySecurityPage } from "@/pages/PrivacySecurityPage";
 import { VoiceSettingsPage } from "@/pages/VoiceSettingsPage";
@@ -44,6 +47,9 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/live" element={<LiveTranslationPage />} />
+          <Route path="/interview" element={<InterviewAssistantPage />} />
+          <Route path="/interview-profile" element={<InterviewProfilePage />} />
+          <Route path="/mock-interview" element={<MockInterviewPage />} />
           <Route path="/audio" element={<AudioDevicesPage />} />
           <Route path="/history" element={<MeetingHistoryPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />

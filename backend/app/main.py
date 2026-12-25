@@ -13,6 +13,7 @@ from app.api import (
     gemini,
     glossary,
     health,
+    interview,
     meetings,
     privacy,
     transcripts,
@@ -28,6 +29,7 @@ from app.database.session import close_database, create_tables, init_database
 from app.services.audio.device_manager import AudioDeviceManager
 from app.services.error_recovery import ErrorRecoveryService
 from app.services.gemini.fallback import GeminiFallbackService
+from app.services.interview import InterviewSessionManager
 from app.services.settings_service import SettingsService
 from app.services.translation.orchestrator import TranslationOrchestrator
 from app.websocket.manager import WebSocketManager
@@ -62,6 +64,13 @@ def create_app(override_settings: Settings | None = None) -> FastAPI:
             recovery=recovery,
             broadcast=ws_manager.broadcast,
         )
+        interview_manager = InterviewSessionManager(
+            settings=cfg,
+            device_manager=device_manager,
+            settings_service=settings_service,
+            recovery=recovery,
+            broadcast=ws_manager.broadcast,
+        )
 
         app.state.settings = cfg
         app.state.cache = cache
@@ -72,11 +81,13 @@ def create_app(override_settings: Settings | None = None) -> FastAPI:
         app.state.settings_service = settings_service
         app.state.gemini_fallback = gemini_fallback
         app.state.orchestrator = orchestrator
+        app.state.interview_manager = interview_manager
 
         try:
             yield
         finally:
             logger.info("Shutting down LinguaBridge AI backend")
+            await interview_manager.stop_session()
             await orchestrator.stop_meeting()
             device_manager.close()
             await cache.close()
@@ -102,6 +113,7 @@ def create_app(override_settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(audio.router)
     app.include_router(meetings.router)
+    app.include_router(interview.router)
     app.include_router(transcripts.router)
     app.include_router(glossary.router)
     app.include_router(settings_api.router)

@@ -3,7 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
   BookOpen,
+  Briefcase,
   Compass,
+  GraduationCap,
   Headphones,
   HelpCircle,
   History,
@@ -21,6 +23,7 @@ import {
   Shield,
   Square,
   Sun,
+  UserCheck,
   Volume2,
   VolumeX,
   X,
@@ -51,6 +54,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navItems = [
     { to: "/", label: t.nav.dashboard, icon: LayoutDashboard },
     { to: "/live", label: t.nav.live, icon: Radio },
+    { to: "/interview", label: t.nav.interview, icon: Briefcase },
+    { to: "/interview-profile", label: t.nav.interviewProfile, icon: UserCheck },
+    { to: "/mock-interview", label: t.nav.mockInterview, icon: GraduationCap },
     { to: "/audio", label: t.nav.audio, icon: Headphones },
     { to: "/history", label: t.nav.history, icon: History },
     { to: "/glossary", label: t.nav.glossary, icon: BookOpen },

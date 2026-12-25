@@ -7,7 +7,14 @@ from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.session import get_db
-from app.models import ConsentAuditLog, MeetingSession, TranscriptEntry, UsageRecord
+from app.models import (
+    ConsentAuditLog,
+    InterviewSession,
+    InterviewTurn,
+    MeetingSession,
+    TranscriptEntry,
+    UsageRecord,
+)
 from app.schemas import ConsentLogRequest, StatusMessage
 
 router = APIRouter(prefix="/api/v1/privacy", tags=["Privacy & Security"])
@@ -51,9 +58,11 @@ async def record_consent(
 async def wipe_all_user_data(db: AsyncSession = Depends(get_db)) -> StatusMessage:
     await db.execute(delete(TranscriptEntry))
     await db.execute(delete(MeetingSession))
+    await db.execute(delete(InterviewTurn))
+    await db.execute(delete(InterviewSession))
     await db.execute(delete(UsageRecord))
     await db.execute(delete(ConsentAuditLog))
     await db.commit()
     return StatusMessage(
-        message="All stored meetings, transcripts, usage logs, and consent records deleted."
+        message="All stored meetings, transcripts, interview history, usage logs, and consent records deleted."
     )

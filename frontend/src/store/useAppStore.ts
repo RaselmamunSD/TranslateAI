@@ -1,5 +1,11 @@
 import { create } from "zustand";
-import type { AudioLevelSample, LiveSessionState, TranscriptItem } from "@/types";
+import type {
+  AudioLevelSample,
+  InterviewLiveState,
+  InterviewTurn,
+  LiveSessionState,
+  TranscriptItem,
+} from "@/types";
 import type { UiLanguage } from "@/i18n";
 
 export interface ToastNotice {
@@ -21,9 +27,15 @@ interface AppStore {
   showOnboarding: boolean;
   toasts: ToastNotice[];
   sendWsCommand: ((payload: Record<string, unknown>) => void) | null;
+  interview: InterviewLiveState;
+  interviewTurns: InterviewTurn[];
 
   setWsConnected: (connected: boolean) => void;
   setSession: (session: LiveSessionState) => void;
+  setInterview: (interview: InterviewLiveState) => void;
+  upsertInterviewTurn: (turn: InterviewTurn) => void;
+  patchInterviewAnswerChunk: (turnId: string, fullText: string, latencyMs: number) => void;
+  clearInterviewTurns: () => void;
   pushTranscript: (item: TranscriptItem) => void;
   clearTranscripts: () => void;
   updateLevel: (sample: AudioLevelSample) => void;
@@ -59,6 +71,29 @@ const DEFAULT_SESSION: LiveSessionState = {
   isolation_stats: {},
 };
 
+const DEFAULT_INTERVIEW: InterviewLiveState = {
+  active: false,
+  detection_paused: false,
+  generating: false,
+  session_id: null,
+  title: null,
+  interview_type: "technical",
+  target_role: "",
+  display_mode: "learning",
+  answer_length: "short",
+  tone: "professional",
+  context_window_size: 8,
+  is_mock_interview: false,
+  ai_answers_enabled: true,
+  audio_status: "idle",
+  transcription_status: "idle",
+  duration_seconds: 0,
+  latency_ms: 0,
+  live_transcript: "",
+  current_turn: null,
+  turns_count: 0,
+};
+
 export const useAppStore = create<AppStore>((set) => ({
   wsConnected: false,
   session: DEFAULT_SESSION,
@@ -72,9 +107,38 @@ export const useAppStore = create<AppStore>((set) => ({
   showOnboarding: false,
   toasts: [],
   sendWsCommand: null,
+  interview: DEFAULT_INTERVIEW,
+  interviewTurns: [],
 
   setWsConnected: (wsConnected) => set({ wsConnected }),
   setSession: (session) => set({ session }),
+  setInterview: (interview) => set({ interview }),
+  upsertInterviewTurn: (turn) =>
+    set((s) => {
+      const idx = s.interviewTurns.findIndex((t) => t.id === turn.id);
+      const next = [...s.interviewTurns];
+      if (idx >= 0) next[idx] = { ...next[idx], ...turn };
+      else next.push(turn);
+      return {
+        interviewTurns: next.slice(-50),
+        interview: { ...s.interview, current_turn: idx >= 0 ? next[idx] : turn },
+      };
+    }),
+  patchInterviewAnswerChunk: (turnId, fullText, latencyMs) =>
+    set((s) => {
+      const next = s.interviewTurns.map((t) =>
+        t.id === turnId ? { ...t, answer_english: fullText, latency_ms: latencyMs } : t,
+      );
+      const updatedCurrent =
+        s.interview.current_turn?.id === turnId
+          ? { ...s.interview.current_turn, answer_english: fullText, latency_ms: latencyMs }
+          : s.interview.current_turn;
+      return {
+        interviewTurns: next,
+        interview: { ...s.interview, current_turn: updatedCurrent, latency_ms: latencyMs },
+      };
+    }),
+  clearInterviewTurns: () => set({ interviewTurns: [] }),
   pushTranscript: (item) =>
     set((s) => {
       const idx = s.transcripts.findIndex((t) => t.id === item.id);

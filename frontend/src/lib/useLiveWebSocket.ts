@@ -19,6 +19,10 @@ export function useLiveWebSocket() {
     updateServiceStatus,
     setUsageLive,
     setSendWsCommand,
+    setInterview,
+    upsertInterviewTurn,
+    patchInterviewAnswerChunk,
+    notify,
   } = useAppStore();
 
   useEffect(() => {
@@ -64,6 +68,25 @@ export function useLiveWebSocket() {
                   updateServiceStatus(key, v.status, v.message);
                 });
                 break;
+              case "interview_state":
+                setInterview(msg.data);
+                break;
+              case "interview_transcript":
+                useAppStore.setState((s) => ({
+                  interview: { ...s.interview, live_transcript: msg.data.text },
+                }));
+                break;
+              case "interview_question":
+              case "interview_answer_meta":
+              case "interview_answer_done":
+                upsertInterviewTurn(msg.data);
+                break;
+              case "interview_answer_chunk":
+                patchInterviewAnswerChunk(msg.data.turn_id, msg.data.full_text, msg.data.latency_ms);
+                break;
+              case "interview_error":
+                notify("error", msg.data?.message || "Interview assistant error");
+                break;
               default:
                 break;
             }
@@ -102,5 +125,9 @@ export function useLiveWebSocket() {
     updateServiceStatus,
     setUsageLive,
     setSendWsCommand,
+    setInterview,
+    upsertInterviewTurn,
+    patchInterviewAnswerChunk,
+    notify,
   ]);
 }

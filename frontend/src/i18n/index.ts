@@ -5,6 +5,9 @@ export const translations = {
     nav: {
       dashboard: "Dashboard",
       live: "Live Translation",
+      interview: "Interview Assistant",
+      interviewProfile: "Interview Profile",
+      mockInterview: "Mock Interview",
       audio: "Audio Devices",
       history: "Meeting History",
       glossary: "Vocabulary & Glossary",
@@ -53,6 +56,9 @@ export const translations = {
     nav: {
       dashboard: "ড্যাশবোর্ড",
       live: "লাইভ অনুবাদ",
+      interview: "ইন্টারভিউ অ্যাসিস্ট্যান্ট",
+      interviewProfile: "ইন্টারভিউ প্রোফাইল",
+      mockInterview: "মক ইন্টারভিউ",
       audio: "অডিও ডিভাইস",
       history: "মিটিং ইতিহাস",
       glossary: "শব্দভান্ডার ও গ্লোসারি",
